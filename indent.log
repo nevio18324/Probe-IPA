@@ -1,0 +1,25 @@
+INFO:  latexindent version 4.0.3, 2026-10-04, a script to indent .tex files
+       latexindent lives here: /home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/scripts/latexindent/
+       Mon Nov 30 16:42:45 2026
+       Filename: /home/ndigennaro/ipa/probe-ipa/sections/journal/__latexindent_temp_tag1.tex
+INFO:  Processing switches:
+       -y|--yaml: YAML settings specified via command line
+       -c|--cruft: cruft directory
+INFO:  Directory for backup files and log file /home/ndigennaro/ipa/probe-ipa/indent.log:
+       /home/ndigennaro/ipa/probe-ipa/
+INFO:  YAML settings read: defaultSettings.yaml
+       Reading defaultSettings.yaml from /home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/scripts/latexindent/defaultSettings.yaml
+INFO:  YAML reading settings
+       Home directory is /home/ndigennaro
+       latexindent.pl didn't find indentconfig.yaml or .indentconfig.yaml
+       see all possible locations: https://latexindentpl.readthedocs.io/en/latest/sec-appendices.html#indentconfig-options
+INFO:  YAML settings read: -y switch
+       YAML setting: defaultIndent:'    '
+       single-quoted string found in -y switch: '    ', substitute to     
+       Updating mainSetting with defaultIndent:     
+INFO:  Output routine:
+       Not outputting to file; see -w and -o switches for more options.
+       --------------
+INFO:  Please direct all communication/issues to:
+       https://github.com/cmhughes/latexindent.pl
+       documentation: https://latexindentpl.readthedocs.io/en/latest/

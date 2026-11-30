@@ -1,64 +1,115 @@
 \chapter{Aufgabenstellung}\label{chapter:task}
 
-\section{Titel der Arbeit}\label{chapter:task:title}
+\section{Hitobito: Abgelaufene Rollen im Verlauf bearbeiten}\label{chapter:task:title}
 
 \section{Ausgangslage}\label{chapter:task:state}
+Hitobito ist eine Open Source Webapplikation zum Verwalten von Mitgliedern, Events und vielem mehr. Die Ruby on Rails Applikation wurde 2012 von Puzzle ITC initiiert und wird stets weiterentwickelt. Der komplette Source-Code steht auf Github zur Verfügung: \href{https://github.com/hitobito}{Github Repository}
 
+Die Mitgliedschaft einer Person in einer Gruppe wird über Rollen abgebildet. Rollen können ein Start- und ein Enddatum haben. Auf dem Personenprofil werden nur aktive und zukünftige Rollen angezeigt und können dort bearbeitet bzw. beendet oder gelöscht werden. Abgelaufene Rollen sind nur noch in der Ansicht "Verlauf" ersichtlich und können nicht mehr bearbeitet werden.
+
+Als Administrator gibt es Usecases, bei welchen man eine abgelaufene Rolle eines Mitglieds noch bearbeiten möchte, z.B. weil die Rolle nun doch noch/wieder aktiv ist und das Enddatum in die Zukunft verschoben werden soll, oder weil eine Bezeichnung geändert werden soll.
 \section{Detaillierte Aufgabenstellung}\label{chapter:task:detail}
+
+Mit dieser Probe-IPA soll es möglich werden, Rollen einer Person über die Ansicht "Verlauf" zu bearbeiten. Im Zentrum steht der Hauptanwendungsfall: Ein Administrator verlängert eine abgelaufene Rolle einer Person, die keine aktiven Rollen mehr hat.
+
+Die bestehende Implementation soll analysiert und dokumentiert werden. Für die Umsetzung der Anforderungen sollen, wo sinnvoll, Umsetzungsvarianten erarbeitet, gegenüber gestellt und die gewählte Variante begründet werden.
 
 \textbf{Funktionale Anforderungen:}
 \begin{itemize}
-    \item Anforderung...
+    \item In der Ansicht "Verlauf" einer Person können Rollen direkt bearbeitet werden:
+          \begin{itemize}
+              \item Aktuelle und zukünftige Rollen können bearbeitet und beendet bzw. gelöscht werden, gleich wie auf dem Personenprofil.
+              \item Abgelaufene Rollen können bearbeitet werden. Dafür wird dieselbe Bearbeitungsmaske wie auf dem Personenprofil verwendet.
+              \item Rollen in archivierten Gruppen können nicht bearbeitet werden.
+              \item Aktionen werden nur angezeigt und sind nur möglich, wenn der Benutzer die entsprechende Berechtigung auf die Rolle hat.
+              \item Der bestehende "Austritt"-Link bleibt unverändert.
+          \end{itemize}
+    \item Der Verlauf ist auch für Personen erreichbar, die keine aktiven Rollen mehr haben.
+    \item Nach dem Bearbeiten, Beenden oder Löschen einer Rolle aus dem Verlauf gelangt der Benutzer wieder zurück auf den Verlauf. Ist das nicht möglich, z.B. weil die Person nicht mehr in der Gruppe ist, gelangt er auf das Personenprofil.
+    \item Sämtliche Änderungen an Rollen, ob aktiv oder abgelaufen, sind korrekt im Log der Person ersichtlich.
+    \item Beim Bearbeiten einer abgelaufenen Rolle gilt das bestehende Verhalten, auch beim Wechsel des Rollentyps oder der Gruppe.
 \end{itemize}
 
 \textbf{Nicht-funktionale Anforderungen:}
 \begin{itemize}
-    \item Anforderung...
+    \item Die Anforderungen sind mit automatisierten Tests abgedeckt.
 \end{itemize}
 
 \textbf{Out of Scope - wird erst nach der IPA umgesetzt:}
 \begin{itemize}
-    \item Nicht Teil der IPA...
-\end{itemize}
+    \item Endgültiges Löschen (Entfernen des Datensatzes) von abgelaufenen Rollen und Rollen in archivierten Gruppen
+    \item Anpassungen in den Wagons
+    \item Überarbeitung Archivieren und Löschen von Gruppen
+    \item Anpassung des Verhaltens beim Wechsel des Rollentyps oder der Gruppe einer abgelaufenen Rolle
+    \item Anpassung der Benutzer-Dokumentation \href{https://hitobito.readthedocs.io}{Details}
 
-\textbf{Lieferobjekte}
-\begin{itemize}
-    \item Lieferobjekt
 \end{itemize}
 
 \section{Mittel und Methoden}\label{chapter:task:methods}
 \textbf{Technologie und Plattform:}
 \begin{itemize}
-    \item ...
+    \item Ruby, Ruby on Rails
+    \item HAML, Javascript, Hotwire
+    \item Active Record, PostgreSQL
+    \item CanCanCan (Abilities), PaperTrail
 \end{itemize}
 
 \textbf{Entwicklungsumgebung:}
 \begin{itemize}
-    \item ...
+    \item Intellij, NeoVim, Visual Studio Code
+    \item Git, Github
+    \item Rake
+    \item Rubocop
 \end{itemize}
 
 \textbf{Textverarbeitung und Diagramme:}
 \begin{itemize}
-    \item ...
+    \item Latex
+    \item Mermaid
 \end{itemize}
 
 \textbf{Konventionen:}
 \begin{itemize}
-    \item ...
+    \item Rubocop Konfiguration des Projektes
+    \item Ruby Style Guide \href{https://github.com/rubocop-hq/ruby-style-guide}{Details}
+    \item Rails Style Guide \href{https://github.com/rubocop-hq/rails-style-guide}{Details}
+    \item Git Commit Messages: Conventional Commits \href{https://www.conventionalcommits.org/en/v1.0.0/}{Details}
 \end{itemize}
-
+Code der während dieser Probe IPA entsteht soll auf ein privates Github Repo gepushed werden. Die VFs haben dabei stets Lese-Rechte
 \section{Vorkenntnisse}\label{chapter:task:prior:knowledge}
-
+Ich arbeite bereits seit einigen Monaten an Features von Hitobito.
+Ausserdem habe ich bereits seit dem 2. Lehrjahr Erfahrung auch in anderen Ruby on Rails Projekten gesammelt.
 \section{Vorarbeiten}\label{chapter:task:prior:work}
-
+\begin{itemize}
+    \item Lebenszyklus von Rollen
+          \begin{itemize}
+              \item Löschen vs. Beenden einer Role
+              \item \lstinline{Role#destroy}, \lstinline{Role#really_destroy}
+          \end{itemize}
+    \item Berechtigungen
+          \begin{itemize}
+              \item \lstinline{general} Constraints
+              \item \lstinline{RoleAbility}: \lstinline{in_active_group}, \lstinline{non_restricted}
+              \item \lstinline{PersonAbility}: \lstinline{history}
+          \end{itemize}
+    \item IPA Dokument Vorlage
+          \begin{itemize}
+              \item Latex Vorlage vorbereiten
+              \item Generierung PDF testen
+              \item Aufbau/Struktur Verstehen
+              \item Bewertungkriterien QV 2027 beschaffen und verstehen0000000
+          \end{itemize}
+\end{itemize}
 
 \section{Neue Lerninhalte}\label{chapter:task:new:experience}
 \begin{itemize}
-    \item Neuer Lerninhalt
+    \item Berechtigungskonzept (Abilities) von Hitobito
 \end{itemize}
 
 \section{Arbeiten in den letzten 6 Monaten}\label{chapter:task:past:work}
-
+\begin{itemize}
+    \item Umsetzung diverser Features für Hitobito (Ruby on Rails)
+\end{itemize}
 
 
 

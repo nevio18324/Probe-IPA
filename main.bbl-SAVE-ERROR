@@ -1,0 +1,85 @@
+% $ biblatex auxiliary file $
+% $ biblatex bbl format version 3.3 $
+% Do not modify the above lines!
+%
+% This is an auxiliary file used by the 'biblatex' package.
+% This file may safely be deleted. It will be recreated by
+% biber as required.
+%
+\begingroup
+\makeatletter
+\@ifundefined{ver@biblatex.sty}
+  {\@latex@error
+     {Missing 'biblatex' package}
+     {The bibliography requires the 'biblatex' package.}
+      \aftergroup\endinput}
+  {}
+\endgroup
+
+
+\refsection{0}
+  \datalist[entry]{none/global//global/global/global}
+    \entry{Konvention-Commit-Message}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=02f1298a7e886611f11b59d0fc80895e}{%
+           family={Docs},
+           familyi={D\bibinitperiod},
+           given={Puzzle},
+           giveni={P\bibinitperiod}}}%
+      }
+      \strng{namehash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{fullhash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{fullhashraw}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{bibnamehash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{authorbibnamehash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{authornamehash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{authorfullhash}{02f1298a7e886611f11b59d0fc80895e}
+      \strng{authorfullhashraw}{02f1298a7e886611f11b59d0fc80895e}
+      \field{sortinit}{1}
+      \field{sortinithash}{4f6aaa89bab872aa0999fec09ff8e98a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Konvention Commit Message}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://docs.puzzle.ch/qm-guide/latest/source-code-management/index.html#_konvention_commit_message
+      \endverb
+      \verb{url}
+      \verb https://docs.puzzle.ch/qm-guide/latest/source-code-management/index.html#_konvention_commit_message
+      \endverb
+      \warn{\item online entry 'Konvention-Commit-Message' (quellen.bib): Invalid format '2026-9-21' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{Definition-of-Done-Hitobito}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=59cc9a8961ec232608e7e52d9e0ffa38}{%
+           family={Team},
+           familyi={T\bibinitperiod},
+           given={Hitobito},
+           giveni={H\bibinitperiod}}}%
+      }
+      \strng{namehash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{fullhash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{fullhashraw}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{bibnamehash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{authorbibnamehash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{authornamehash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{authorfullhash}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \strng{authorfullhashraw}{59cc9a8961ec232608e7e52d9e0ffa38}
+      \field{sortinit}{2}
+      \field{sortinithash}{8b555b3791beccb63322c22f3320aa9a}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Definition of Done}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://github.com/hitobito/hitobito/blob/master/doc/developer/process/definition_of_done.md
+      \endverb
+      \verb{url}
+      \verb https://github.com/hitobito/hitobito/blob/master/doc/developer/process/definition_of_done.md
+      \endverb
+      \warn{\item online entry 'Definition-of-Done-Hitobito' (quellen.bib): Invalid format '2026-10-6' of date field 'urldate' - ignoring}
+    \endentry
+  \enddatalist
+\endrefsection
+\endinput
+

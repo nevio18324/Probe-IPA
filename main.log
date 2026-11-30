@@ -1,4 +1,4 @@
-This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  30 NOV 2026 08:20
+This is pdfTeX, Version 3.141592653-2.6-1.40.29 (TeX Live 2026) (preloaded format=pdflatex 2026.11.23)  30 NOV 2026 16:44
 entering extended mode
  restricted \write18 enabled.
  file:line:error style messages enabled.
@@ -1437,13 +1437,23 @@ Package biblatex Info: Automatic encoding selection.
 \openout3 = `main.bcf'.
 
 Package biblatex Info: Trying to load bibliographic data...
-Package biblatex Info: ... file 'main.bbl' not found.
+Package biblatex Info: ... file 'main.bbl' found.
+ (./main.bbl
 
-No file main.bbl.
+Package biblatex Warning: Biber reported the following issues
+(biblatex)                with 'Konvention-Commit-Message':
+(biblatex)                - online entry 'Konvention-Commit-Message' (quellen.bib): Invalid format '2026-9-21' of date field 'urldate' - ignoring.
+
+
+Package biblatex Warning: Biber reported the following issues
+(biblatex)                with 'Definition-of-Done-Hitobito':
+(biblatex)                - online entry 'Definition-of-Done-Hitobito' (quellen.bib): Invalid format '2026-10-6' of date field 'urldate' - ignoring.
+
+)
 Package biblatex Info: Reference section=0 on input line 333.
 Package biblatex Info: Reference segment=0 on input line 333.
 \c@lstlisting=\count582
-(/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
+ (/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/tex/latex/epstopdf-pkg/epstopdf-base.sty
 Package: epstopdf-base 2020-01-24 v2.11 Base part for package epstopdf
 Package epstopdf-base Info: Redefining graphics rule for `.eps' on input line 485.
  (/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/tex/latex/latexconfig/epstopdf-sys.cfg
@@ -1488,7 +1498,7 @@ LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <20.74> on input line 8.
 LaTeX Font Info:    External font `lmex10' loaded for size
 (Font)              <17.28> on input line 8.
-<resources/img/puzzle_tagline_blau.png, id=378, 311.1625pt x 81.30376pt>
+<resources/img/puzzle_tagline_blau.png, id=374, 311.1625pt x 81.30376pt>
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 8.
@@ -1506,14 +1516,14 @@ l.8     }
  <./resources/img/puzzle_tagline_blau.png>] (./main.toc
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 41.
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 44.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
  [2
 
 ]
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 80.
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 83.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
  [3])
 \tf@toc=\write7
@@ -1526,55 +1536,54 @@ Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input li
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
  [4]
 Kapitel 1.
-LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 11.
+LaTeX Font Info:    Trying to load font information for TS1+lmr on input line 19.
 (/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/tex/latex/lm/ts1lmr.fd
 File: ts1lmr.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
-)) (./sections/part1/company_standards.tex
+)
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 31.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
  [5
 
 {/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/enc/dvips/lm/lm-ts1.enc}]
-Kapitel 2.
-) (./sections/part1/protection_requirement_analysis.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 82.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [6]
+LaTeX Font Info:    Trying to load font information for T1+lmtt on input line 87.
+ (/home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/tex/latex/lm/t1lmtt.fd
+File: t1lmtt.fd 2015/05/01 v1.6.1 Font defs for Latin Modern
+)
+Package microtype Info: Loading generic protrusion settings for font family
+(microtype)             `lmtt' (encoding: T1).
+(microtype)             For optimal results, create family-specific settings.
+(microtype)             See the microtype manual for details.
+) (./sections/part1/company_standards.tex
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [6
+ [7]
+Kapitel 2.
 
-]
+LaTeX Warning: Hyper reference `sec:commit_message_conventions' on page 8 undefined on input line 21.
+
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 37.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+[8
+
+]) (./sections/part1/protection_requirement_analysis.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [9]
 Kapitel 3.
 ) (./sections/part1/ipa_organisation.tex
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [7
-
-]
-Kapitel 4.
-) (./sections/part1/project_method.tex
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [8
-
-]
-Kapitel 5.
-) (./sections/part1/project_planning.tex
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [9
-
-]
-Kapitel 6.
-) (./sections/part1/risikoanalyse.tex
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
@@ -1582,6 +1591,77 @@ Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input li
  [10
 
 ]
+Kapitel 4.
+<resources/img/arbeitsplatz.jpeg, id=542, 2582.64874pt x 1453.43pt>
+File: resources/img/arbeitsplatz.jpeg Graphic file (type jpg)
+<use resources/img/arbeitsplatz.jpeg>
+Package pdftex.def Info: resources/img/arbeitsplatz.jpeg  used on input line 9.
+(pdftex.def)             Requested size: 308.71106pt x 173.71657pt.
+(./sections/part1/change_protocol.tex
+Overfull \hbox (32.35547pt too wide) in paragraph at lines 4--13
+[][] 
+ []
+
+)) (./sections/part1/project_method.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [11
+
+ <./resources/img/arbeitsplatz.jpeg>]
+Kapitel 5.
+
+Overfull \hbox (18.30803pt too wide) in paragraph at lines 3--6
+\T1/lmr/m/n/10.95 (-20) naue-ren De-tails sind fin-det man hier: []https://github.com/puzzle-bbt/docs/blob/master/ipa/scrum-
+ []
+
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 54.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+[12
+
+]
+Overfull \hbox (3.14774pt too wide) in paragraph at lines 56--67
+[][] 
+ []
+
+) (./sections/part1/project_planning.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [13]
+Kapitel 6.
+
+Overfull \hbox (3.14774pt too wide) in paragraph at lines 5--19
+[][] 
+ []
+
+
+Overfull \hbox (3.14774pt too wide) in paragraph at lines 23--40
+[][] 
+ []
+
+
+Overfull \hbox (3.14774pt too wide) in paragraph at lines 44--65
+[][] 
+ []
+
+)
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 28.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [14
+
+] (./sections/part1/risikoanalyse.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [15]
 *geometry* verbose mode - [ newgeometry ] result:
 * driver: pdftex
 * paper: a4paper
@@ -1656,7 +1736,7 @@ File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 52.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
-[11
+[16
 
 
 
@@ -1664,9 +1744,9 @@ Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input li
 Kapitel 8.
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 5.
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 9.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
-[12
+[17
 
 
 
@@ -1707,14 +1787,14 @@ Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input li
 
 
 Package caption Warning: The option `hypcap=true' will be ignored for this
-(caption)                particular \caption on input line 29.
+(caption)                particular \caption on input line 33.
 See the caption package documentation for explanation.
 
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 33.
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 37.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
-[13
+[18
 
 ])
 Kapitel 9.
@@ -1722,61 +1802,36 @@ File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 37.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
-[14
+[19
 
 
 
-] (./sections/journal/tag1.tex)
+] (./sections/journal/tag1.tex
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 37.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [20])
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 39.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [15] (./sections/journal/tag2.tex)
+ [21] (./sections/journal/tag2.tex)
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 41.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [16] (./sections/journal/tag3.tex)
+ [22] (./sections/journal/tag3.tex)
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 43.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [17] (./sections/journal/tag4.tex)
+ [23] (./sections/journal/tag4.tex)
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 45.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [18] (./sections/journal/tag5.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 47.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [19] (./sections/journal/tag6.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 49.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [20] (./sections/journal/tag7.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 51.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [21] (./sections/journal/tag8.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 53.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [22] (./sections/journal/tag9.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 55.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [23] (./sections/journal/tag10.tex)
-File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
-<use resources/img/puzzle_tagline_blau.png>
-Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 57.
-(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [24] (./sections/journal/tag11.tex) (./sections/part1/final_report.tex
+ [24] (./sections/journal/tag5.tex) (./sections/part1/final_report.tex
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 1.
@@ -1920,10 +1975,13 @@ Kapitel 21.
 \tf@loc=\write10
 \openout10 = `main.loc'.
 
+File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
+<use resources/img/puzzle_tagline_blau.png>
+Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 44.
+(pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
+ [39
 
-
-LaTeX Warning: Empty bibliography on input line 44.
-
+]
 
 Package glossaries Warning: Empty glossary for \printnoidxglossary[type={main}]. Rerun may be required (or you may have forgotten to use commands like \gls) on input line 47.
 
@@ -1931,45 +1989,47 @@ File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 50.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
-[39
-
-]
+[40]
 Anhang A.
 (./sections/part3/code.tex) (./sections/part3/expertenbesuchs_protokoll_1.tex) (./sections/part3/expertenbesuchs_protokoll_2.tex))
 File: resources/img/puzzle_tagline_blau.png Graphic file (type png)
 <use resources/img/puzzle_tagline_blau.png>
 Package pdftex.def Info: resources/img/puzzle_tagline_blau.png  used on input line 337.
 (pdftex.def)             Requested size: 82.50989pt x 21.55902pt.
- [40
+ [41
 
 ] 
 enddocument/afterlastpage (AED): lastpage setting LastPage.
-runsystem(latexminted cleantemp  --timestamp 20261130082038 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
+runsystem(latexminted cleantemp  --timestamp 20261130164452 FAD58DE7366495DB4650CFEFAC2FCD61)...executed safely (allowed).
 
 (./main.aux (./titlepage.aux) (./sections/part1/part1.aux) (./sections/part2/part2.aux) (./sections/part3/part3.aux))
  ***********
 LaTeX2e <2026-06-01>
 L3 programming layer <2026-09-09>
  ***********
+
+
+LaTeX Warning: There were undefined references.
+
 Package rerunfilecheck Info: File `main.out' has not changed.
-(rerunfilecheck)             Checksum: CEB5DCC7A024C4451D29AA236B38E9A2;12904.
+(rerunfilecheck)             Checksum: DB013FD3B9D6CBE385522E90E23DC323;12694.
 Package logreq Info: Writing requests to 'main.run.xml'.
 \openout1 = `main.run.xml'.
 
  ) 
 Here is how much of TeX's memory you used:
- 64914 strings out of 468955
- 1515666 string characters out of 5449204
- 2669654 words of memory out of 5000000
- 92765 multiletter control sequences out of 15000+600000
- 700616 words of font info for 149 fonts, out of 8000000 for 9000
+ 65572 strings out of 468955
+ 1524486 string characters out of 5449204
+ 2673941 words of memory out of 5000000
+ 93379 multiletter control sequences out of 15000+600000
+ 706159 words of font info for 175 fonts, out of 8000000 for 9000
  38 hyphenation exceptions out of 8191
  92i,16n,94p,2503b,2487s stack positions out of 10000i,1000n,20000p,200000b,200000s
-</home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmr10.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmr12.pfb>
-Output written on main.pdf (41 pages, 189148 bytes).
+</home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmbx10.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmbx12.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmr10.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmr12.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmtt10.pfb></home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/fonts/type1/public/lm/lmtt8.pfb>
+Output written on main.pdf (42 pages, 876052 bytes).
 PDF statistics:
- 797 PDF objects out of 1000 (max. 8388607)
- 735 compressed objects within 8 object streams
- 159 named destinations out of 1000 (max. 500000)
- 42722 words of extra memory for PDF output out of 42996 (max. 10000000)
+ 840 PDF objects out of 1000 (max. 8388607)
+ 772 compressed objects within 8 object streams
+ 164 named destinations out of 1000 (max. 500000)
+ 45791 words of extra memory for PDF output out of 51595 (max. 10000000)
 

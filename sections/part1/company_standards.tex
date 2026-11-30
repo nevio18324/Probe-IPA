@@ -1,10 +1,44 @@
 \chapter{Standards}\label{chapter:standards}
 \section{Firmenstandards}\label{chapter:standards:company}
+\subsection{Git}
 \subsection{Commit messages}
+Bei Puzzle haben wir folgende Konvention für Commit Messages definiert:
 
+\begin{itemize}
+    \item Sprache: Englisch
+    \item Kurze und prägnante Message, idealerweise unter 50 Zeichen (\href{https://chris.beams.io/git-commit#limit-50}{Details})
+    \item Mit Grossbuchstaben beginnen (\href{https://chris.beams.io/git-commit#capitalize}{Details})
+    \item Kein Punkt am Schluss (\href{https://chris.beams.io/git-commit#end}{Details})
+    \item Den imperative mood (Befehlsform) verwenden, also «Fix bug with X» statt «Fixed bug with X» oder «More fixes for broken stuff» (\href{https://chris.beams.io/git-commit#imperative}{Details})
+    \item Wenn vorhanden das Ticket referenzieren:
+          \begin{itemize}
+              \item Bei Open Project Work Packages: «Add X, refs \#12345»
+              \item Bei Gitlab/Github Issues: «Add X \#12345»
+          \end{itemize}
+\end{itemize}
+Quelle: Konvention-Commit-Message \cite{Konvention-Commit-Message}
+
+Da diese Konventionen in der internen Dokumentation abgelegt sind und somit nicht öffentlich zugänglich sind, ist !TODO \hyperref[sec:commit_message_conventions]{hier im Anhang} eine
+Abbildung davon zu finden.
+
+Wenn man an einem grösseren Issue arbeitet, dann erstellt man einen neuen Branch, auf dem man dann den Code implementiert.
 \section{Projektstandards}\label{chapter:standards:project}
 \subsection{Definition of Done (DoD)}
-
-\subsection{Git}
-
+Die Definition of Done gibt an, wann ein Issue als fertig implementiert gilt.
+Bei Hitobito haben wir folgende Punkte für die Definition of Done definiert:
+\begin{itemize}
+    \item Das Feature wurde in entsprechender Rolle durchgeklickt und manuell getest. Nicht Admin verwenden!
+    \item Tests sind geschrieben und laufen ohne Fehler durch.
+    \item Die Implementation ist auch bei produktiven Datenmengen performant (z.B. > 100'000 Personen) und weist keine n+1 Queries auf.
+    \item Commits sind in sich abgeschlossen (= einzeln lauffähig) und auf eine minimale Anzahl gesquashed.
+    \item Commit Messages sind Englisch, beginnen mit einem Grossbuchstaben, verwenden die Befehlsform und enthalten am Ende immer eine Referenz zum Ticket (z.B. (\#42)). Falls sich dieses in einem anderen Repo befindet, kann die Referenz auf einer neuen Zeile angegeben werden (z.B. (hitobito/hitobito\_pbs\#42)).
+    \item User-Dokumentation ist geschrieben.
+    \item Entwickler-Dokumentation ist geschrieben.
+    \item Changelog Eintrag ist erstellt.
+    \item Bei Core-Änderungen werden alle Wagons vor dem Merge getestet.
+\end{itemize}
+Quelle: Definition of Done \cite{Definition-of-Done-Hitobito}
 \subsection{Code}
+Es wird \href{https://docs.rubocop.org/rubocop/latest/index.html}{Rubocop} verwendet mit der \href{https://github.com/hitobito/hitobito/blob/master/.rubocop.yml}{Konfiguration von Hitobito}.
+Falls etwas nicht in unserer Konfiguration spezifiziert ist, beachten wir den \href{https://github.com/rubocop/ruby-style-guide}{Ruby Style Guide}
+ und den \href{https://github.com/rubocop/rails-style-guide}{Rails Style Guide}
