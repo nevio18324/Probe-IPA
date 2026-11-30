@@ -1,0 +1,338 @@
+% Preamble
+\documentclass[11pt]{report}
+
+% Packages
+\usepackage[
+    a4paper,
+    left=30mm,
+    right=25mm,
+    top=30mm,
+    bottom=30mm,
+    headheight=35pt,
+    headsep=10mm,
+    footskip=15mm
+]{geometry}
+\usepackage[utf8]{inputenc}
+\usepackage[ngerman]{babel}
+
+% \usepackage{svg}
+
+
+% math mode
+\usepackage{amsfonts, amssymb, bm, nccmath, mathtools}
+
+% algorithms
+\usepackage{algorithm}
+\usepackage{algpseudocode}
+
+% tables
+\usepackage{multirow}
+
+% wrap figs
+\usepackage{wrapfig}
+
+\usepackage{microtype}
+
+\usepackage{csquotes}
+\usepackage[backend=biber, style=ieee]{biblatex}
+\addbibresource{quellen.bib}
+\usepackage{stmaryrd}
+
+\usepackage{lastpage} % Package to get last page number
+\usepackage{refcount} % 
+
+\usepackage{fancyhdr} % Header and Footer
+
+\usepackage{listings} % Code formatting
+\usepackage[table]{xcolor} % Custom colors
+
+% graphics
+\usepackage{graphicx}
+\usepackage{tikz}
+\usetikzlibrary{patterns}
+
+% plots for evaluation
+\usepackage{pgfplots}
+\pgfplotsset{compat=1.18}
+\usepackage{pgfplotstable}
+\usepackage{booktabs}
+\usepackage{caption}
+\usepackage{array}
+
+% \usepackage[automake]{glossaries-extra}
+
+\usepackage{pdfpages}
+\usepackage{xfp}
+\usepackage{etoolbox}
+\usepackage{titlesec}
+\usepackage{makecell}
+
+\usepackage{minted}
+\usepackage[T1]{fontenc}
+\usepackage{lmodern}
+\usepackage{tcolorbox}
+\tcbuselibrary{minted, breakable, skins}
+
+\usepackage{tabularx}
+
+\usepackage{parskip}
+
+\usepackage[hidelinks]{hyperref} % Hyperlinks
+\usepackage[acronym, nonumberlist, toc, section=chapter, numberedsection]{glossaries}
+
+
+\titleformat{\chapter}[hang]
+  {\huge\bfseries}
+  {\thechapter\quad}
+  {0pt}
+  {}
+
+\titleformat{\section}
+  {\Large\bfseries}
+  {\thesection}
+  {1em}
+  {}
+
+\titlespacing*{\chapter}{0pt}{-30pt}{10pt}
+\titlespacing*{\section}{0pt}{12pt}{6pt}
+\titlespacing*{\subsection}{0pt}{12pt}{6pt}
+\titlespacing*{\subsubsection}{0pt}{6pt}{0pt}
+
+\newtcblisting[auto counter, number within=chapter, list inside=loc]{codebox}[2]{
+  listing engine=minted,
+  minted language=#1,
+  minted style=tango, 
+  minted options={
+    fontsize=\footnotesize,
+    breaklines,
+    linenos,
+    numbersep=4mm
+  },
+  breakable,   
+  enhanced,
+  colback=white,
+  colframe=codeborder,
+  colupper=codetext,
+  colbacktitle=codebg,
+  coltitle=codetext,
+  fonttitle=\ttfamily\bfseries,
+  titlerule=1pt,     
+  bottomtitle=1mm,
+  toptitle=1mm,
+  left=5mm,
+  listing only,
+  title={Code \thetcbcounter: #2 \hfill {\normalfont\itshape #1}},
+  list entry={\protect\numberline{\thetcbcounter}#2},
+}
+
+\newtcblisting[auto counter, number within=chapter, list inside=loc]{codediff}[2]{
+  listing engine=minted,
+  minted language=diff,
+  minted style=tango, 
+  minted options={
+    fontsize=\footnotesize,
+    breaklines
+  },
+  breakable,   
+  enhanced,
+  colback=white,
+  colframe=codeborder,
+  colupper=codetext,
+  colbacktitle=codebg,
+  coltitle=codetext,
+  fonttitle=\ttfamily\bfseries,
+  titlerule=1pt,     
+  bottomtitle=1mm,
+  toptitle=1mm,
+  left=5mm,
+  listing only,
+  title={Code \thetcbcounter: #2 \hfill {\normalfont\itshape #1}},
+  list entry={\protect\numberline{\thetcbcounter}#2},
+}
+
+\newcommand\getcurrentref[1]{%
+ \ifnumequal{\value{#1}}{0}
+  {??}
+  {\the\value{#1}}%
+} 
+
+
+\addbibresource{references.bib}
+% Custom commands
+\newcommand{\changefont}{%
+    \fontsize{9}{11}\selectfont
+}
+\newcommand{\theauthor}{Nevio Di Gennaro}
+\newcommand{\mytitle}{Abgelaufene Rollen im Verlauf bearbeiten}
+\newcommand{\theprogramminglanguage}{ruby}
+\newcommand{\norm}[1]{\left\lVert#1\right\rVert}
+\newcommand{\abs}[1]{\left| #1 \right|}
+
+
+% Design
+% Custom colors
+\definecolor{codeborder}{HTML}{D0D7DE}
+\definecolor{codebg}{HTML}{F6F8FA}
+\definecolor{codetext}{HTML}{24292F}
+\definecolor{puzzleblue}{RGB}{30,90,150}
+\definecolor{burntorange}{rgb}{1, 0.33, 0.0}
+\definecolor{darkmagenta}{rgb}{0.55, 0.0, 0.55}
+\definecolor{electricpurple}{rgb}{0.75, 0.0, 1.0}
+\definecolor{feldgrau}{HTML}{009900}
+\definecolor{ferngreen}{HTML}{99cc99}
+\definecolor{darkred}{rgb}{0.8, 0.0, 0.0}
+\definecolor{darkblue}{rgb}{0.0, 0.0, 0.55}
+
+
+%Weitere Spalten typen
+\newcolumntype{E}[1]{>{\raggedright\arraybackslash}p{#1}} % Equal-width column
+\newcolumntype{L}[1]{>{\raggedright\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{C}[1]{>{\centering\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{R}[1]{>{\raggedleft\let\newline\\\arraybackslash\hspace{0pt}}m{#1}}
+\newcolumntype{Y}{>{\centering\arraybackslash}X}
+\newcolumntype{Z}{>{\raggedright\arraybackslash}X}
+
+\newcommand{\ptable}[3]{
+  \rowcolors{2}{white}{puzzleblue!30} % Row colors
+  \begin{table}[h!]
+    \begin{tabularx}{\textwidth}{|p{0.4\textwidth}|Z|} % Use p instead of L
+      \rowcolor{puzzleblue} \multicolumn{2}{|l|}{\color{white}\textbf{#1}} \\[6pt]
+      \hline
+      #2 
+      \hline
+    \end{tabularx}
+    \caption{#3}
+  \end{table}
+}
+
+\newcommand{\ptableRow}[2]{#1 & #2 \\ \hline}
+
+\newcommand{\ptableN}[4]{%
+  \rowcolors{2}{white}{puzzleblue!30}%
+  \begin{table}[h!]%
+    \begin{tabular}{|*{#2}{E{\dimexpr\textwidth/#2\relax}|}}%
+      \rowcolor{puzzleblue} \multicolumn{#2}{|l|}{\color{white}\textbf{#1}} \\[6pt] \hline
+      \multicolumn{#2}{|l|}{} \\[-10pt]%
+      #3
+      \hline
+    \end{tabular}%
+    \caption{#4}%
+  \end{table}%
+}
+
+\newcommand{\ptableRowN}[1]{#1 \\ \hline}
+
+
+
+\newcommand{\ipaGraphic}[3][1]{ % Default scale = 1
+    \begin{figure}[h!]
+        \centering
+        \includegraphics[width=#1\textwidth, height=#1\textwidth,keepaspectratio]{#2}
+        \caption{#3}\label{fig:#2}
+    \end{figure}
+}
+
+\newcounter{plannedHoursPerJournalDay}
+\newcounter{effectiveHoursPerJournalDay}
+\setcounter{plannedHoursPerJournalDay}{0}
+\setcounter{effectiveHoursPerJournalDay}{0}
+
+
+\newcommand{\journalTable}[1]{
+  \rowcolors{2}{white}{puzzleblue!30} % Row colors
+  \begin{table}[h!]
+    \begin{tabularx}{\textwidth}{|C{0.4\textwidth}|Y|Y|Y|}
+      \hline
+      \rowcolor{puzzleblue}\color{white}Tätigkeiten & \color{white}Beteiligte Personen & \color{white}Aufwand Geplant (Std.) & \color{white}Aufwand Effektiv (Std.) \\
+      \hline
+      #1
+      \hline
+      \journalTableTotal
+    \end{tabularx}
+    \caption{Tätigkeiten: Tag \fpeval{\getcurrentref{section}-1} }
+  \end{table}
+}
+
+\newcommand{\journalTableRow}[4]{
+    \addtocounter{plannedHoursPerJournalDay}{\fpeval{#3*100}}
+    \addtocounter{effectiveHoursPerJournalDay}{\fpeval{#4*100}}
+    #1 & #2 & #3 & #4 \\
+    \hline
+}
+
+\newcommand{\journalTableTotal}{
+     \textbf{Total} &  & \fpeval{\theplannedHoursPerJournalDay/100} & \fpeval{\theeffectiveHoursPerJournalDay/100}  
+     \setcounter{plannedHoursPerJournalDay}{0}
+     \setcounter{effectiveHoursPerJournalDay}{0}
+     \\\hline
+}
+
+
+% Code format
+\definecolor{mygreen}{rgb}{0,0.6,0}
+\definecolor{mygray}{rgb}{0.5,0.5,0.5}
+\definecolor{mymauve}{rgb}{0.58,0,0.82}
+\lstset{ 
+  backgroundcolor=\color{gray!30},   % choose the background color; you must add \usepackage{color} or \usepackage{xcolor}; should come as last argument
+  basicstyle=\scriptsize\ttfamily,        % the size of the fonts that are used for the code
+  breakatwhitespace=true,         % sets if automatic breaks should only happen at whitespace
+  breaklines=true,                 % sets automatic line breaking
+  captionpos=b,                    % sets the caption-position to bottom
+  commentstyle=\color{mygreen},    % comment style
+  deletekeywords={\ldots},            % if you want to delete keywords from the given language
+  escapeinside={\%*}{*},          % if you want to add LaTeX within your code
+  extendedchars=true,              % lets you use non-ASCII characters; for 8-bits encodings only, does not work with UTF-8
+  frame=single,	                   % adds a frame around the code
+  keepspaces=true,                 % keeps spaces in text, useful for keeping indentation of code (possibly needs columns=flexible)
+  keywordstyle=\color{blue},       % keyword style
+  language=\theprogramminglanguage,                 % the language of the code
+  morekeywords={*,rescue, it},            % if you want to add more keywords to the set
+  numbers=left,                    % where to put the line-numbers; possible values are (none, left, right)
+  numbersep=5pt,                   % how far the line-numbers are from the code
+  numberstyle=\tiny\color{mygray}, % the style that is used for the line-numbers
+  rulecolor=\color{black},         % if not set, the frame-color may be changed on line-breaks within not-black text (e.g. comments (green here))
+  showspaces=false,                % show spaces everywhere adding particular underscores; it overrides 'showstringspaces'
+  showstringspaces=false,          % underline spaces within strings only
+  showtabs=false,                  % show tabs within strings adding particular underscores
+  stepnumber=1,                    % the step between two line-numbers. If it's 1, each line will be numbered
+  stringstyle=\color{mymauve},     % string literal style
+  tabsize=2,	                   % sets default tabsize to 2 spaces
+  title=\lstname{}                   % show the filename of files included with \lstinputlisting; also try caption instead of title
+}
+
+%Seitenformatierung
+\fancypagestyle{plain}{}
+\pagestyle{fancy}
+
+\author{\theauthor}
+\title{\mytitle}
+
+\graphicspath{{resources/img}}
+
+% Header & Footer
+\fancyhf{}
+% Footer
+\rhead{\theauthor}
+
+
+\chead{\mytitle}
+\lhead{\includegraphics[width=2.9cm, height=30pt, keepaspectratio]{puzzle_tagline_blau}}
+% Footer
+\lfoot{\makebox[10cm][l]{Version 1.0}} % Fixed width footer
+\cfoot{\today}
+\rfoot{\makebox[10cm][r]{Seite \thepage\hspace{1pt} von~\pageref{LastPage}}} % Fixed width footer
+
+%Tabellen Caption links orientiert
+\captionsetup[table]{skip=0pt,singlelinecheck=off}
+
+% \makeglossaries
+\input{glossary}
+
+
+% Document
+\begin{document}
+\include{titlepage}
+\include{sections/part1/part1}
+\include{sections/part2/part2}
+\include{sections/part3/part3}
+\end{document}

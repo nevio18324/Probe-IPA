@@ -1,0 +1,110 @@
+\begin{Verbatim}[commandchars=\\\{\}]
+\PYG{g+gh}{diff \PYGZhy{}\PYGZhy{}git a/app/javascript/stylesheets/hitobito/\PYGZus{}layout.scss b/app/javascript/stylesheets/hitobito/\PYGZus{}layout.scss}
+\PYG{g+gh}{index d7ce8e617..b0271d68a 100644}
+\PYG{g+gd}{\PYGZhy{}\PYGZhy{}\PYGZhy{} a/app/javascript/stylesheets/hitobito/\PYGZus{}layout.scss}
+\PYG{g+gi}{+++ b/app/javascript/stylesheets/hitobito/\PYGZus{}layout.scss}
+\PYG{g+gu}{@@ \PYGZhy{}412,3 +412,25 @@ strong.bigger\PYGZhy{}title div.trix\PYGZhy{}content \PYGZob{}}
+\PYG{+w}{ }.h\PYGZhy{}200\PYGZhy{}px \PYGZob{}
+\PYG{+w}{ }  height: 200px;
+\PYG{+w}{ }\PYGZcb{}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+\PYGZsh{}jump\PYGZhy{}to\PYGZhy{}content \PYGZob{}}
+\PYG{g+gi}{+  opacity: 0;}
+\PYG{g+gi}{+  position: absolute;}
+\PYG{g+gi}{+  display: flex;}
+\PYG{g+gi}{+  text\PYGZhy{}align: center;}
+\PYG{g+gi}{+  align\PYGZhy{}items: center;}
+\PYG{g+gi}{+  font\PYGZhy{}size: medium;}
+\PYG{g+gi}{+  text\PYGZhy{}decoration: underline;}
+\PYG{g+gi}{+  z\PYGZhy{}index: 100;}
+\PYG{g+gi}{+  width: 130px;}
+\PYG{g+gi}{+  min\PYGZhy{}height: 50px;}
+\PYG{g+gi}{+  height: fit\PYGZhy{}content;}
+\PYG{g+gi}{+  pointer\PYGZhy{}events: none;}
+\PYG{g+gi}{+  cursor: default;}
+\PYG{g+gi}{+\PYGZcb{}}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+\PYGZsh{}jump\PYGZhy{}to\PYGZhy{}content:focus \PYGZob{}}
+\PYG{g+gi}{+  opacity: 100;}
+\PYG{g+gi}{+  pointer\PYGZhy{}events: auto;}
+\PYG{g+gi}{+  cursor: pointer;}
+\PYG{g+gi}{+\PYGZcb{}}
+\PYG{g+gh}{diff \PYGZhy{}\PYGZhy{}git a/app/views/layouts/application.html.haml b/app/views/layouts/application.html.haml}
+\PYG{g+gh}{index ddc1e44ec..d62e5b108 100644}
+\PYG{g+gd}{\PYGZhy{}\PYGZhy{}\PYGZhy{} a/app/views/layouts/application.html.haml}
+\PYG{g+gi}{+++ b/app/views/layouts/application.html.haml}
+\PYG{g+gu}{@@ \PYGZhy{}25,6 +25,7 @@}
+\PYG{+w}{ }    = yield(:head)
+
+\PYG{+w}{ }  \PYGZpc{}body\PYGZob{}class: (\PYGZsq{}is\PYGZhy{}logged\PYGZhy{}out\PYGZsq{} unless person\PYGZus{}signed\PYGZus{}in?), data: \PYGZob{} controller: \PYGZsq{}remote\PYGZhy{}autocomplete\PYGZsq{} \PYGZcb{} \PYGZcb{}
+\PYG{g+gi}{+    \PYGZpc{}a\PYGZsh{}jump\PYGZhy{}to\PYGZhy{}content.bg\PYGZhy{}dark.text\PYGZhy{}light.mt\PYGZhy{}5.ml\PYGZhy{}5.p\PYGZhy{}2\PYGZob{}href: \PYGZdq{}\PYGZsh{}main\PYGZhy{}content\PYGZdq{}\PYGZcb{}= t(\PYGZdq{}global.jump\PYGZus{}to\PYGZus{}content\PYGZdq{})}
+\PYG{+w}{ }    = render \PYGZsq{}layouts/environment\PYGZus{}header\PYGZsq{}
+\PYG{+w}{ }    \PYGZsh{}modal\PYGZhy{}placeholder
+\PYG{+w}{ }    \PYGZpc{}main
+\PYG{g+gu}{@@ \PYGZhy{}62,7 +63,7 @@}
+\PYG{+w}{ }        .container\PYGZhy{}fluid
+\PYG{+w}{ }          \PYGZhy{} if (current\PYGZus{}person\PYGZam{}.roles.present? \PYGZam{}\PYGZam{} !current\PYGZus{}person\PYGZam{}.basic\PYGZus{}permissions\PYGZus{}only?) || current\PYGZus{}person\PYGZam{}.root?
+\PYG{+w}{ }            = render\PYGZus{}sheets do
+\PYG{g+gd}{\PYGZhy{}              .content\PYGZhy{}header}
+\PYG{g+gi}{+              .content\PYGZhy{}header\PYGZsh{}main\PYGZhy{}content}
+\PYG{+w}{ }                \PYGZpc{}h1
+\PYG{+w}{ }                  = title
+\PYG{+w}{ }                  = help\PYGZus{}text\PYGZus{}renderer.action\PYGZus{}trigger
+\PYG{g+gu}{@@ \PYGZhy{}81,7 +82,7 @@}
+\PYG{+w}{ }              = content\PYGZus{}for?(:content) ? yield(:content) : yield
+\PYG{+w}{ }          \PYGZhy{} else
+\PYG{+w}{ }            = render\PYGZus{}current\PYGZus{}sheet do
+\PYG{g+gd}{\PYGZhy{}              .content\PYGZhy{}header}
+\PYG{g+gi}{+              .content\PYGZhy{}header\PYGZsh{}main\PYGZhy{}content}
+\PYG{+w}{ }                \PYGZpc{}h1
+\PYG{+w}{ }                  = title
+
+\PYG{g+gh}{diff \PYGZhy{}\PYGZhy{}git a/config/locales/views.de.yml b/config/locales/views.de.yml}
+\PYG{g+gh}{index 0daa578ac..6e86fefea 100755}
+\PYG{g+gd}{\PYGZhy{}\PYGZhy{}\PYGZhy{} a/config/locales/views.de.yml}
+\PYG{g+gi}{+++ b/config/locales/views.de.yml}
+\PYG{g+gu}{@@ \PYGZhy{}87,6 +87,8 @@ de:}
+\PYG{+w}{ }      locale\PYGZus{}indicator: \PYGZdq{}Sprache dieses Eingabefelds\PYGZdq{}
+\PYG{+w}{ }      input\PYGZus{}translation\PYGZus{}button: \PYGZdq{}Eingabefelder für weitere verfügbare Sprachen anzeigen\PYGZdq{}
+
+\PYG{g+gi}{+    jump\PYGZus{}to\PYGZus{}content: \PYGZdq{}Zum Hauptinhalt springen\PYGZdq{}}
+\PYG{g+gi}{+}
+\PYG{+w}{ }  list:
+\PYG{+w}{ }    index:
+\PYG{+w}{ }      title: \PYGZdq{}\PYGZpc{}\PYGZob{}models\PYGZcb{}\PYGZdq{}
+\PYG{g+gh}{diff \PYGZhy{}\PYGZhy{}git a/spec/features/jump\PYGZus{}to\PYGZus{}content\PYGZus{}spec.rb b/spec/features/jump\PYGZus{}to\PYGZus{}content\PYGZus{}spec.rb}
+\PYG{+w}{new file mode 100644}
+\PYG{g+gh}{index 000000000..213994728}
+\PYG{g+gd}{\PYGZhy{}\PYGZhy{}\PYGZhy{} /dev/null}
+\PYG{g+gi}{+++ b/spec/features/jump\PYGZus{}to\PYGZus{}content\PYGZus{}spec.rb}
+\PYG{g+gu}{@@ \PYGZhy{}0,0 +1,28 @@}
+\PYG{g+gi}{+\PYGZsh{} frozen\PYGZus{}string\PYGZus{}literal: true}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+\PYGZsh{}  Copyright (c) 2012\PYGZhy{}2026, Puzzle ITC. This file is part of}
+\PYG{g+gi}{+\PYGZsh{}  hitobito\PYGZus{}pbs and licensed under the Affero General Public License version 3}
+\PYG{g+gi}{+\PYGZsh{}  or later. See the COPYING file at the top\PYGZhy{}level directory or at}
+\PYG{g+gi}{+\PYGZsh{}  https://github.com/hitobito/hitobito.}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+require \PYGZdq{}spec\PYGZus{}helper\PYGZdq{}}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+describe \PYGZdq{}Jump to content link\PYGZdq{}, js: true do}
+\PYG{g+gi}{+  before do}
+\PYG{g+gi}{+    sign\PYGZus{}in}
+\PYG{g+gi}{+    visit root\PYGZus{}path}
+\PYG{g+gi}{+  end}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+  it \PYGZdq{}should show link on first tab press\PYGZdq{} do}
+\PYG{g+gi}{+    expect(page).not\PYGZus{}to have\PYGZus{}content(\PYGZdq{}Zum Hauptinhalt springen\PYGZdq{})}
+\PYG{g+gi}{+    page.send\PYGZus{}keys(:tab)}
+\PYG{g+gi}{+    expect(page).to have\PYGZus{}content(\PYGZdq{}Zum Hauptinhalt springen\PYGZdq{})}
+\PYG{g+gi}{+    page.send\PYGZus{}keys(:tab)}
+\PYG{g+gi}{+    expect(page).not\PYGZus{}to have\PYGZus{}content(\PYGZdq{}Zum Hauptinhalt springen\PYGZdq{})}
+\PYG{g+gi}{+  end}
+\PYG{g+gi}{+}
+\PYG{g+gi}{+  it \PYGZdq{}should jump to main content on click\PYGZdq{} do}
+\PYG{g+gi}{+    page.send\PYGZus{}keys(:tab, :enter, :tab)}
+\PYG{g+gi}{+    page.evaluate\PYGZus{}script(\PYGZdq{}document.activeElement.path\PYGZdq{}) == page.first(\PYGZdq{}\PYGZsh{}main\PYGZhy{}content a\PYGZdq{}).path}
+\PYG{g+gi}{+  end}
+\PYG{g+gi}{+end}
+
+\end{Verbatim}

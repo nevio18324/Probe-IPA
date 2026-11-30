@@ -1,0 +1,60 @@
+\part[Anhang und Verzeichnisse]{Anhänge und Verzeichnisse
+    \begin{center}
+        \begin{minipage}[c]{10.7cm}
+            \small \mytitle \\
+            Autor: \theauthor
+        \end{minipage}
+    \end{center}
+}
+
+
+
+\makeatletter
+
+\renewcommand\listoftables{%
+    \section{\listtablename}%  
+    \@mkboth{\MakeUppercase\listtablename}%
+    {\MakeUppercase\listtablename}%
+    \@starttoc{lot}%
+}
+
+\renewcommand\listoffigures{%
+    \section{\listfigurename}%
+    \@mkboth{\MakeUppercase\listfigurename}%
+    {\MakeUppercase\listfigurename}%
+    \@starttoc{lof}%
+}
+
+\renewcommand\lstlistoflistings{%
+    \section{Code Verzeichnis}%
+    \@mkboth{Code Verzeichnis}%
+    {Code Verzeichnis}%
+    \@starttoc{lol}%
+}
+\makeatother
+
+\chapter{Verzeichnisse}
+
+\listoftables
+
+\listoffigures
+
+\tcblistof[\section]{loc}{Codeverzeichnis}
+
+\printbibliography[heading=subbibnumbered, title={Quellenverzeichnis}]
+
+% TODO add to table of contents
+\printnoidxglossary{}
+
+\appendix
+\chapter{Anhänge}
+
+\section{Code}
+\input{sections/part3/code}
+
+\section{Sitzungsprotokolle}
+\input{sections/part3/expertenbesuchs_protokoll_1.tex}
+\input{sections/part3/expertenbesuchs_protokoll_2.tex}
+
+
+
