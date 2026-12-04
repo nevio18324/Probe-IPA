@@ -1,1 +1,39 @@
 \chapter{Entwicklungsumgebung}\label{chapter:dev_setup}
+\section{Hitobito Development Instanz}
+Um Hitobito lokal in einer Entwicklungsumgebung zu betreiben, gibt es zwei Möglichkeiten:
+\begin{itemize}
+    \item \textbf{Docker-Setup:} Verwendung der vorkonfigurierten Container-Umgebung aus dem \href{https://github.com/hitobito/development}{Development Repository von Hitobito}.
+    \item \textbf{Lokale Installation:} Manuelle Einrichtung der Anwendung und aller benötigten Abhängigkeiten direkt auf dem lokalen System.
+\end{itemize}
+Ich entscheide mich für das Docker-Setup da die Manuelle Einrichtung ziemlich zeitaufwändig ist und da ich das Docker-Setup bereits die letzten 6 Monate verwendet habe.
+Mit dem Docker Setup kann ich das ganze in 5 einfachen Schritten einrichten
+\begin{enumerate}
+    \item \href{https://github.com/hitobito/development}{Hitobito Development} klonen.
+    \item In das frisch geklonte \texttt{development} Verzeichnis navigieren.
+    \item \href{https://github.com/hitobito/hitobito}{Hitobito Core} klonen.
+    \item \href{https://github.com/hitobito/hitobito_generic}{Hitobito generic} klonen
+    \item Die docker volumes \texttt{hitobito\_bundle} und \texttt{hitobito\_yarn\_cache} erstellen
+          \begin{verbatim}
+              docker volume create hitobito_bundle
+              docker volume create hitobito_yarn_cache
+          \end{verbatim}
+\end{enumerate}
+Nun sollte innerhalb des \texttt{development} verzeichnis das Projekt startbar sein mit \texttt{bin/hit up}.
+
+Eine detailierte Anleitung findet man im \href{https://github.com/hitobito/development}{Hitobito Development Repository}
+\section{IDE}
+Ich verwende Intellij zusammen mit den Plugins \texttt{Ruby} und \texttt{Haml} von Jetbrains.
+Für kleinere Änderungen verwende ich zusätzlich NVim.
+\section{Testing}
+Das Docker-Setup erstellt einen eigenen Container für die Testausführung, auf den sich mit dem Befehl \texttt{bin/hit test bash}
+zugreifen lässt. Anschliessend kann die gewünschte Testumgebung ausgewählt werden.
+In unserem Setup entspricht dies Option 1 für \emph{Core} oder Option 2 für den \emph{Generic Wagon}.
+Dadurch öffnet sich eine Bash-Sitzung innerhalb des jeweiligen Containers,
+in der die Tests über \texttt{rspec /path/to/tests} ausgeführt werden können.
+\section{Debugging}
+Für das debugging gibt es zwei Optionen. Ich kann mit dem Ruby Gem \emph{Pry} an einer beliebigen Stelle im Code eine
+REPL-Session starten und so den Status zu genau diesem Zeitpunkt überprüfen.
+Falls es keine bestimmte Stelle im Code gibt, kann man auch mit \texttt{bin/hit rails console} auf die Rails Konsole zugreiffen,
+wo ich jegliche Aktion manuell ausführen kann.
+
+

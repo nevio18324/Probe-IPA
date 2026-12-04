@@ -20,16 +20,109 @@
 \chapter{Risikoanalyse}
 
 \begin{table}[H]
-  \begin{tabular}{ |C{0.01\textwidth}|C{0.1\textwidth}|C{0.1\textwidth}|C{0.02\textwidth}|C{0.02\textwidth}|C{0.03\textwidth}|C{0.1\textwidth}|C{0.2\textwidth}|C{0.02\textwidth}|C{0.02\textwidth}|C{0.03\textwidth}|C{0.1\textwidth}| }
-      \hline
-      \multirow{2}*{Nr} & \multirow{2}*{Risikobeschreibung} & \multirow{2}*{Auswirkung} & \multicolumn{4}{|l|}{Vor Massnahme}& \multirow{2}*{Massnahmen} & \multicolumn{4}{|l|}{Nach Massnahme} \\
-      \cline{4-7} \cline{9-12}&&& W & S & Risiko & Handlungsweise &&  W & S & Risiko & Handlungsweise \\
-      \hline 
-      1 & TODO: Name & TODO: Beschreibung & TODO: Auswirkung & TODO: Auswirkung & \cellcolor{yellow}TODO: Risiko & TODO: Handlungsweise 
-      & TODO: Massnahme & TODO: Auswirkung & TODO: Auswirkung & \cellcolor{yellow}TODO: Risiko & TODO: Handlungsweise \\
-      \hline
-  \end{tabular}
-  \caption{Risikoanalyse}
+    \begin{tabular}{ |C{0.01\textwidth}|C{0.1\textwidth}|C{0.1\textwidth}|C{0.02\textwidth}|C{0.02\textwidth}|C{0.03\textwidth}|C{0.1\textwidth}|C{0.2\textwidth}|C{0.02\textwidth}|C{0.02\textwidth}|C{0.03\textwidth}|C{0.1\textwidth}| }
+        \hline
+        \multirow{2}*{Nr}                                                                                                                                      & \multirow{2}*{Risikobeschreibung} & \multirow{2}*{Auswirkung} & \multicolumn{4}{|l|}{Vor Massnahme} & \multirow{2}*{Massnahmen} & \multicolumn{4}{|l|}{Nach Massnahme}                                                       \\
+        \cline{4-7} \cline{9-12}                                                                                                                               &                                   &                           & W                                   & S                         & Risiko                               & Handlungsweise &  & W & S & Risiko & Handlungsweise \\
+        \hline
+        1                                                                                                                                                      &
+        GitHub ausfall                                                                                                                                         &
+        Ich könnte meinen aktuellen Stand nicht auf GitHub pushen                                                                                              &
+        W4                                                                                                                                                     &
+        S1                                                                                                                                                     &
+        \cellcolor{green}Gering                                                                                                                                &
+        GitHub status überprüfen
+                                                                                                                                                               &
+        Trotzdem das lokale Repository up-to-date halten und ein Backup erstellen                                                                              &
+        W4                                                                                                                                                     &
+        S1                                                                                                                                                     &
+        \cellcolor{green}Gering                                                                                                                                &
+        GitHub status überprüfen
+        \\
+        \hline
+
+        2                                                                                                                                                      &
+        Internetausfall                                                                                                                                        &
+        Ich könnte kein Backup mehr durchführen, könnte meinen aktuellen Stand nicht auf GitHub pushen und würde Zugriff auf Dienste wie z.B. Google verlieren &
+        W2                                                                                                                                                     &
+        S2                                                                                                                                                     &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Erkundigen im Büro:
+        1. Sind alle Arbeitsplätze betroffen?
+
+        2. Wann haben wir voraussichtlich wieder Internet?
+
+        Mobilen Hotspot verwenden
+                                                                                                                                                               &
+        Einen zweiten Raum reservieren für die IPA und darauf achten, dass das Handy akku hat                                                                  &
+        W2                                                                                                                                                     &
+        S1                                                                                                                                                     &
+        \cellcolor{green}Gering                                                                                                                                &
+        Mobilen Hotspot verwenden
+        \\
+        \hline
+
+        3                                                                                                                                                      &
+        Backup schlägt fehl                                                                                                                                    &
+        Ich kann kein Backup erstellen wodurch, meine IPA nur noch auf GitHub gesichert ist                                                                    &
+        W3                                                                                                                                                     &
+        S1                                                                                                                                                     &
+        \cellcolor{green}Gering                                                                                                                                &
+        Fehlermeldung durchlesen und diese probieren zu beheben, im Notfall IPA auf einem USB-Stick/SSD abspeichern.
+                                                                                                                                                               &
+        USB-Stick oder SSD in griffweite haben und Backup Speicher aufräumen                                                                                   &
+        W2                                                                                                                                                     &
+        S1                                                                                                                                                     &
+        \cellcolor{green}Gering                                                                                                                                &
+        IPA auf einem USB-Stick/SSD abspeichern.
+        \\
+        \hline
+        4                                                                                                                                                      &
+        Strom ausfall                                                                                                                                          &
+        Risiko 1,2 und 3 würden höchstwahrscheinlich auch eintreffen. Zusätzlich könnte ich meine Geräte nicht mehr aufladen.
+                                                                                                                                                               &
+        W2                                                                                                                                                     &
+        S3   2                                                                                                                                                 &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Andere Arbeitsräume überprüfen. Massnahmen von 1-3 mit dem vorhandenen Akku abschliessen.                                                              &
+        Mindistens einen weiteren Raum reservieren                                                                                                             &
+        W2                                                                                                                                                     &
+        S2                                                                                                                                                     &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Raum Wechseln
+        \\
+        \hline
+        5                                                                                                                                                      &
+        Ticket umfang zu gross                                                                                                                                 &
+        Ich kann nicht alles Implementieren
+                                                                                                                                                               &
+        W3                                                                                                                                                     &
+        S2                                                                                                                                                     &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Fehlschlag dokumentieren, nicht mehr als 3 Stunden hinter den Zeitplan fallen.                                                                         &
+        Beim Grobbeschreib gut überprüfen, ob ich mir das zutraue.                                                                                             &
+        W2                                                                                                                                                     &
+        S2                                                                                                                                                     &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Fehlschlag dokumentieren, nicht mehr als 3 Stunden hinter den Zeitplan fallen.
+        \\
+        \hline
+        6                                                                                                                                                      &
+        Laptop ausfall                                                                                                                                         &
+        Potentieler Datenverlust und grosser Zeitaufwand einen neuen Laptop aufzusetzten                                                                       &
+        W2                                                                                                                                                     &
+        S3                                                                                                                                                     &
+        \cellcolor{red}Hoch                                                                                                                                    &
+        Neues Gerät besorgen und IPA-Expert kontaktieren.                                                                                                      &
+        Aktiv auf das Repository pushen und Backups erstellen. Keine Updates auf dem Laptop installieren während der IPA                                       &
+        W2                                                                                                                                                     &
+        S2                                                                                                                                                     &
+        \cellcolor{yellow}Mittel                                                                                                                               &
+        Fehlschlag dokumentieren, nicht mehr als 3 Stunden hinter den Zeitplan fallen.
+        \\
+        \hline
+    \end{tabular}
+    \caption{Risikoanalyse}
 \end{table}
 
 \noindent

@@ -1,1 +1,30 @@
 \chapter{Umsetzung}\label{chapter:implementation}
+\section{Tests}
+Um test orientiert zu arbeiten fange ich mit der implementierung meiner Testfälle an.
+Für meine Tests verwende ich \href{https://rspec.info/}{Rspec} zusätzlich werde ich für Feature tests \href{https://github.com/teamcapybara/capybara}{Capybara} verwenden.
+Beispiel Feature Test:
+\begin{lstlisting}[language=ruby, caption={Beispiel Feature Test}]
+context "roles" do
+    it "can edit the end_date of a inactive role" do
+        inactive_role = Fabricate(Group::TopGroup::Member.name.to_sym, group: group,
+            person: person, start_on: 3.years.ago, end_on: 2.years.ago)
+
+        visit history_group_person_path(group_id: group.id, id: person.id)
+
+        role = find("tr", id: "role_#{inactive_role.id}")
+
+        role.find("a", title: "Bearbeiten").click
+        expect(page).to 
+            have_current_path(edit_group_role_path(group.id, inactive_role.id))
+    end
+end  
+\end{lstlisting}
+
+\begin{lstlisting}[language=ruby, caption={Beispiel Controller Test}]
+it "can not delete any roles" do
+    sign_in(people(:bottom_member))
+    expect { delete :destroy, params: {group_id: group.id, id: role.id} }.to
+        raise_error(CanCan::AccessDenied)
+end
+\end{lstlisting}
+

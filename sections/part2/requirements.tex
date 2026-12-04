@@ -6,29 +6,161 @@
 \end{itemize}
 
 \subsection{Anwendungsfälle}
-\ptable{Anwendungsfall} {
-  \ptableRow{ID}{}
-  \ptableRow{Kurzbeschreibung}{}
-  \ptableRow{Akteure}{}
-  \ptableRow{Vorbedingungen}{}
-  \ptableRow{Ablauf}{}
-  \ptableRow{Nachbedingungen}{}
-}{Anwendungsfall}
+\ptable{Abgelaufene Rolle verlängern}{
+  \ptableRow{ID}{1}
+  \ptableRow{Kurzbeschreibung}{Ein Administrator ruft den Verlauf einer Person ohne aktive Rollen auf und verschiebt das Enddatum einer abgelaufenen Rolle wieder in die Zukunft.}
+  \ptableRow{Akteure}{Administrator}
+  \ptableRow{Vorbedingungen}{
+    \begin{itemize}
+      \item Die Zielperson besitzt aktuell keine aktiven Rollen mehr.
+      \item Es existiert mindestens eine abgelaufene Rolle in einer nicht-archivierten Gruppe.
+      \item Der Administrator ist angemeldet und verfügt über die erforderlichen Berechtigungen auf die Rolle.
+    \end{itemize}
+  }
+  \ptableRow{Ablauf}{
+    \begin{enumerate}
+      \item Der Administrator öffnet das Personenprofil der Zielperson und navigiert in die Ansicht «Verlauf».
+      \item Der Administrator wählt bei der abgelaufenen Rolle die Aktion «Bearbeiten».
+      \item Es öffnet sich die bekannte Bearbeitungsmaske der Rolle.
+      \item Der Administrator setzt das Enddatum auf ein Datum in der Zukunft (oder entfernt es) und speichert die Änderung.
+    \end{enumerate}
+  }
+  \ptableRow{Resultat}{Die Rolle ist wieder aktiv, der Administrator wird zurück auf die Ansicht «Verlauf» geleitet und die Änderung ist im Log der Person ersichtlich.}
+}{Anwendungsfall 1}
+
+\ptable{Aktive oder zukünftige Rolle im Verlauf beenden oder löschen}{
+  \ptableRow{ID}{2}
+  \ptableRow{Kurzbeschreibung}{Ein Administrator beendet oder löscht eine aktuelle bzw. zukünftige Rolle einer Person direkt aus der Ansicht «Verlauf» heraus.}
+  \ptableRow{Akteure}{Administrator (mit Berechtigung zum Beenden/Löschen der Rolle)}
+  \ptableRow{Vorbedingungen}{
+    \begin{itemize}
+      \item Die Person besitzt mindestens eine aktive oder zukünftige Rolle in einer nicht-archivierten Gruppe.
+      \item Der Administrator befindet sich in der Ansicht «Verlauf» der Person und besitzt die nötigen Berechtigungen.
+    \end{itemize}
+  }
+  \ptableRow{Ablauf}{
+    \begin{enumerate}
+      \item Der Administrator klickt bei einer aktiven oder zukünftigen Rolle im Verlauf auf die Aktion «Beenden» bzw. «Löschen».
+      \item Das System führt die Aktion analog zum Verhalten auf dem Personenprofil aus.
+    \end{enumerate}
+  }
+  \ptableRow{Resultat}{Die Rolle ist beendet bzw. gelöscht, die Aktion ist im Personen-Log protokolliert und der Benutzer wird wieder auf den «Verlauf» zurückgeleitet.}
+}{Anwendungsfall 2}
+
+\ptable{Fallback-Weiterleitung auf das Personenprofil}{
+  \ptableRow{ID}{3}
+  \ptableRow{Kurzbeschreibung}{Ein Benutzer löscht im Verlauf die Rollen, so dass die Person in der ursprünglichen Gruppe keine Rolle mehr besitzt und die Rückkehr auf den Verlauf nicht mehr möglich ist.}
+  \ptableRow{Akteure}{Administrator (mit entsprechenden Berechtigungen)}
+  \ptableRow{Vorbedingungen}{
+    \begin{itemize}
+      \item Die Person hat in der aktuell betrachteten Gruppe eine Rolle.
+      \item Der Administrator befindet sich in der Ansicht «Verlauf».
+    \end{itemize}
+  }
+  \ptableRow{Ablauf}{
+    \begin{enumerate}
+      \item Der Administrator löscht oder beendet die Rolle.
+    \end{enumerate}
+  }
+  \ptableRow{Resultat}{Die Änderung wird gespeichert, im Log festgehalten und der Administrator wird auf den Verlauf der Person ausserhalb der Gruppe weitergeleitet.}
+}{Anwendungsfall 3}
+
+\ptable{Einschränkung bei archivierten Gruppen}{
+  \ptableRow{ID}{4}
+  \ptableRow{Kurzbeschreibung}{Ein Administrator betrachtet im Verlauf eine Rolle, die zu einer archivierten Gruppe gehört.}
+  \ptableRow{Akteure}{Administrator}
+  \ptableRow{Vorbedingungen}{
+    \begin{itemize}
+      \item Die Person besitzt eine Rolle (aktiv oder abgelaufen) in einer archivierten Gruppe.
+      \item Der Administrator befindet sich in der Ansicht «Verlauf» der Person.
+    \end{itemize}
+  }
+  \ptableRow{Ablauf}{
+    \begin{enumerate}
+      \item Der Administrator öffnet die Ansicht «Verlauf» der Person.
+      \item Das System prüft bei jedem Rolleneintrag, ob die zugehörige Gruppe archiviert ist.
+    \end{enumerate}
+  }
+  \ptableRow{Resultat}{Bei Rollen in archivierten Gruppen werden keine Aktionens («Bearbeiten», «Beenden», «Löschen») angezeigt.}
+}{Anwendungsfall 4}
+
+\ptable{Berechtigungsprüfung im Verlauf}{
+  \ptableRow{ID}{5}
+  \ptableRow{Kurzbeschreibung}{Ein Benutzer ohne Schreibrechte auf eine Rolle öffnet die Ansicht «Verlauf» einer Person.}
+  \ptableRow{Akteure}{Angemeldeter Benutzer (nur Leseberechtigung)}
+  \ptableRow{Vorbedingungen}{
+    \begin{itemize}
+      \item Der Benutzer darf den Verlauf der Person einsehen, besitzt aber keine Berechtigung zum Bearbeiten, Beenden oder Löschen der angezeigten Rollen.
+    \end{itemize}
+  }
+  \ptableRow{Ablauf}{
+    \begin{enumerate}
+      \item Der Benutzer navigiert auf das Personenprofil und öffnet den «Verlauf».
+      \item Das System prüft für jede Rolle die Berechtigungen des aktuellen Benutzers.
+    \end{enumerate}
+  }
+  \ptableRow{Resultat}{Der Verlauf wird angezeigt, jedoch ohne Aktions-Buttons für unberechtigte Rollen.}
+}{Anwendungsfall 5}
 
 \subsection{Fachliche Anforderungen}
-\ptable{Fachliche Anforderung} {
-  \ptableRow{ID}{}
-  \ptableRow{Beschreibung}{}
-  \ptableRow{Priorität}{}
-  \ptableRow{Akzeptanzkriterien}{}
-}{Fachliche Anforderung}
-
+\ptable{Fachliche Anforderung 1} {
+  \ptableRow{ID}{1}
+  \ptableRow{Beschreibung}{Aktuelle, zukünftige und abgelaufene Rollen können in der Ansicht «Verlauf» bearbeitet werden}
+  \ptableRow{Priorität}{Hoch}
+}{Fachliche Anforderung 1}
+\ptable{Fachliche Anforderung 2} {
+  \ptableRow{ID}{2}
+  \ptableRow{Beschreibung}{Rollen in archivierten Gruppen können nicht bearbeitet werden.}
+  \ptableRow{Priorität}{Mittel}
+}{Fachliche Anforderung 2}
+\ptable{Fachliche Anforderung 3} {
+  \ptableRow{ID}{3}
+  \ptableRow{Beschreibung}{Aktion werden nur Benutzern angezeigt, welche auch befugt sind.}
+  \ptableRow{Priorität}{Hoch}
+}{Fachliche Anforderung 3}
+\ptable{Fachliche Anforderung 4} {
+  \ptableRow{ID}{4}
+  \ptableRow{Beschreibung}{Ein Benutzer kann seinen eigenden Verlauf sehen selbst ohne Rollen}
+  \ptableRow{Priorität}{Hoch}
+}{Fachliche Anforderung 4}
+\ptable{Fachliche Anforderung 5} {
+  \ptableRow{ID}{5}
+  \ptableRow{Beschreibung}{Nach einer Aktion gelangt der Administrator immer zurück auf den Verlauf der Person}
+  \ptableRow{Priorität}{Niedrig}
+}{Fachliche Anforderung 5}
+\ptable{Fachliche Anforderung 6} {
+  \ptableRow{ID}{6}
+  \ptableRow{Beschreibung}{Alle Änderungen an den Rollen werden im Log der Person protokolliert}
+  \ptableRow{Priorität}{Niedrig}
+}{Fachliche Anforderung 6}
 \subsection{Technische Anforderungen}
-\ptable{Technische Anforderung} {
-  \ptableRow{ID}{}
-  \ptableRow{Beschreibung}{}
-  \ptableRow{Priorität}{}
-  \ptableRow{Messgrösse}{}
-}{Technische Anforderung}
-
-\subsection{Abgrenzungen (Out of Scope)} 
+\ptable{Technische Anforderung 1} {
+  \ptableRow{ID}{1}
+  \ptableRow{Beschreibung}{Wiederverwendung bestehender Komponenten}
+  \ptableRow{Priorität}{Hoch}
+  \ptableRow{Messgrösse}{Für das bearbeiten, löschen und beenden von Rollen werden die bereits existierenden Views, Controller etc. verwendet.}
+}{Technische Anforderung 1}
+\ptable{Technische Anforderung 2} {
+  \ptableRow{ID}{2}
+  \ptableRow{Beschreibung}{Wahrung bestehender Logik}
+  \ptableRow{Priorität}{Mittel}
+  \ptableRow{Messgrösse}{Die bestehende Logik zum bearbeiten, löschen oder beenden von Rollen sollte unverändert bleiben}
+}{Technische Anforderung 2}
+\ptable{Technische Anforderung 3} {
+  \ptableRow{ID}{3}
+  \ptableRow{Beschreibung}{Testabdeckung}
+  \ptableRow{Priorität}{Mittel}
+  \ptableRow{Messgrösse}{Alle umgesetzten Anforderungen müssen durch automatisierte Tests mit (RSpec) abgedeckt sein.}
+}{Technische Anforderung 3}
+\ptable{Technische Anforderung 4} {
+  \ptableRow{ID}{4}
+  \ptableRow{Beschreibung}{Der Technologie-Stack vom Hitobito wird nicht angepasst}
+  \ptableRow{Priorität}{Mittel}
+  \ptableRow{Messgrösse}{Es werden keine neuen Dependencies hinzugefügt.}
+}{Technische Anforderung 4}
+\subsection{Abgrenzungen (Out of Scope)}
+\begin{itemize}
+  \item Löschen von abgelaufenen Rollen und Rollen in archivierten Gruppen
+  \item Anpassungen in den Wagons
+  \item Anpassung der \href{https://hitobito.readthedocs.io}{Benutzer-Dokumentation}
+\end{itemize}

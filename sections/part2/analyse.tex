@@ -1,5 +1,43 @@
 \chapter{Analyse}
 
 \section{Ist-Zustand}
+Zurzeit können Rollen nur über die Info seite einer Person bearbeitet werden.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{resources/img/person_info_page.png}
+    \caption{Personnen Informationen}
+\end{figure}
+Wenn wir nun eine Rolle gelöscht wird oder endet, findet man diese nicht mehr.
+Zusätzlich falls es seine letzte Rolle war kann niemand mehr auf seinen Verlauf zugreiffen, ob Admin oder betroffene Person.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{resources/img/person_no_role.png}
+    \caption{Person ohne Rollen}
+\end{figure}
+Ein weiteres Problem ist das Rollen ganz gelöscht werden wird eine Rolle gelöscht ist dieser Prozess nicht revidierbar.
+\newpage
 
 \section{Soll-Zustand}
+Das Ziel wäre es das sowohl die betroffene Person wie auch der Admin, weiterhin Zugriff auf den Verlauf hat.
+Im Verlauf soll folgendes möglich sein als Administrator:
+\begin{itemize}
+    \item Aktive Rollen verlängern, bearbeiten oder löschen
+    \item Abgelaufene Rollen verlängern
+    \item Einsicht in die abgelaufenen und aktiven Rollen
+\end{itemize}
+Für die betroffene Person soll im Verlauf folgendes möglich sein:
+\begin{itemize}
+    \item Einsicht in die abgelaufenen und aktiven Rollen
+\end{itemize}
+
+Alle diese Aktionen sollen korrekt im log ersichtlich sein.
+Es sollte nicht mehr möglich sein aktive Rolen zu löschen als Administrator.
+Ein Administrator kann falls die Role heute erst seit heute aktiv ist oder noch kein Beginndatum hat, diese Löschen.
+Eine Rolle welche länger als einen Tag aktiv ist, kann ein Administrator nur auf gestern beenden.
+
+\subsection{Anwendungs-Diagramm}
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=0.6\textwidth]{resources/img/anwendungs_diagramm.png}
+    \caption{Anwendungs-Diagramm}
+\end{figure}

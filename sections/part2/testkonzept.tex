@@ -1,9 +1,73 @@
 \section{Testkonzept}\label{chapter:testing:concept}
-\ptable{Testfall} {
-  \ptableRow{ID}{}
-  \ptableRow{Referenz (Anforderung)}{}
-   \ptableRow{Testname}{}
-  \ptableRow{Testmethode}{}
-  \ptableRow{Testkontext}{}
-  \ptableRow{Erwartetes Resultat}{}
-}{Testfall}
+
+\ptable{Testfall 1: Abgelaufene Rolle im Verlauf bearbeiten}{
+  \ptableRow{ID}{1}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 1, Anwendungsfall: 1}
+  \ptableRow{Testname}{Abgelaufene Rolle einer Person ohne aktive Rollen verlängern}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein angemeldeter Administrator öffnet das Personenprofil einer Person ohne aktive Rollen, navigiert in den «Verlauf», wählt bei einer abgelaufenen Rolle «Bearbeiten».}
+  \ptableRow{Erwartetes Resultat}{Wird auf die Ansicht zum Bearbeiten der Rolle weitergeleitet.}
+}{Testfall 1}
+
+\ptable{Testfall 2: Aktive oder zukünftige Rolle im Verlauf bearbeiten}{
+  \ptableRow{ID}{2}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 2, Anwendungsfall: 2}
+  \ptableRow{Testname}{Aktive und zukünftige Rollen im Verlauf bearbeiten}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein angemeldeter Administrator öffnet den «Verlauf» einer Person mit aktiven und zukünftigen Rollen in einer nicht-archivierten Gruppe und bearbeitet deren Bezeichnung oder Zeitraum.}
+  \ptableRow{Erwartetes Resultat}{Die Bearbeitung verhält sich identisch zum Personenprofil. Nach dem Speichern wird der Benutzer wieder auf die Ansicht «Verlauf» zurückgeleitet.}
+}{Testfall 2}
+
+\ptable{Testfall 3: Aktive Rolle im Verlauf beenden}{
+  \ptableRow{ID}{3}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 2, Anwendungsfall: 2}
+  \ptableRow{Testname}{Aktive Rolle direkt aus dem Verlauf beenden}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein angemeldeter Administrator klickt im «Verlauf» einer Person bei einer aktiven Rolle auf «Beenden».}
+  \ptableRow{Erwartetes Resultat}{Die Rolle wird auf gestern beendet. Der Benutzer gelangt anschliessend wieder zurück auf den «Verlauf».}
+}{Testfall 3}
+
+\ptable{Testfall 4: Zukünftige Rolle im Verlauf löschen}{
+  \ptableRow{ID}{4}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 2, Anwendungsfall: 2}
+  \ptableRow{Testname}{Zukünftige Rolle direkt aus dem Verlauf löschen}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein angemeldeter Administrator klickt im «Verlauf» einer Person bei einer zukünftigen Rolle auf «Löschen».}
+  \ptableRow{Erwartetes Resultat}{Die zukünftige Rolle wird gelöscht. Der Benutzer gelangt anschliessend wieder zurück auf den «Verlauf».}
+}{Testfall 4}
+
+\ptable{Testfall 5: Rollen in archivierten Gruppen sind nicht bearbeitbar (UI)}{
+  \ptableRow{ID}{5}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 3, Anwendungsfall: 4}
+  \ptableRow{Testname}{Keine Bearbeitungsaktionen bei Rollen in archivierten Gruppen}
+  \ptableRow{Testmethode}{Manueller Test übers UI}
+  \ptableRow{Testkontext}{Ein angemeldeter Administrator ruft den «Verlauf» einer Person auf, die eine Rolle in einer archivierten Gruppe besitzt.}
+  \ptableRow{Erwartetes Resultat}{Im Verlauf werden für Rollen in archivierten Gruppen keine Aktions-Links («Bearbeiten», «Beenden», «Löschen») angezeigt.}
+}{Testfall 5}
+
+\ptable{Testfall 6: Berechtigungsprüfung im Verlauf (UI)}{
+  \ptableRow{ID}{6}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 4, Anwendungsfall: 5}
+  \ptableRow{Testname}{Anzeige von Aktionen nur mit entsprechender Berechtigung}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein Benutzer mit reiner Leseberechtigung öffnet den «Verlauf» einer Person.}
+  \ptableRow{Erwartetes Resultat}{Für Rollen ohne Schreibberechtigung werden keine Aktions-Buttons gerendert.}
+}{Testfall 6}
+
+\ptable{Testfall 7: Fallback-Weiterleitung auf das Personenprofil}{
+  \ptableRow{ID}{7}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 5, Anwendungsfall: 3}
+  \ptableRow{Testname}{Weiterleitung auf das Personenprofil, wenn Rückkehr auf Verlauf nicht möglich ist}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Eine Person hat in der betrachteten Gruppe nur eine einzige Rolle. Ein Administrator löscht diese Rolle (oder wechselt deren Gruppe).}
+  \ptableRow{Erwartetes Resultat}{Da die Person in der ursprünglichen Gruppe keine Rolle mehr besitzt und der Verlauf dort nicht mehr aufrufbar ist, erfolgt die Weiterleitung auf das Personenprofil.}
+}{Testfall 7}
+
+\ptable{Testfall 8: Protokollierung im Personen-Log}{
+  \ptableRow{ID}{8}
+  \ptableRow{Anforderung}{Fachliche Anforderung: 6}
+  \ptableRow{Testname}{Korrekter Log-Eintrag bei Änderungen an aktiven und abgelaufenen Rollen}
+  \ptableRow{Testmethode}{Feature Test}
+  \ptableRow{Testkontext}{Ein Administrator bearbeitet über den «Verlauf» sowohl eine aktive als auch eine abgelaufene Rolle einer Person und ruft anschliessend das Log der Person auf.}
+  \ptableRow{Erwartetes Resultat}{Sämtliche vorgenommenen Änderungen (inkl. vorheriger und neuer Werte) sind vollständig und korrekt im Log der Person ersichtlich.}
+}{Testfall 8}

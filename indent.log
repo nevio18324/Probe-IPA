@@ -1,7 +1,7 @@
 INFO:  latexindent version 4.0.3, 2026-10-04, a script to indent .tex files
        latexindent lives here: /home/ndigennaro/.local/share/mise/installs/tinytex/2026.11/texmf-dist/scripts/latexindent/
-       Mon Nov 30 16:42:45 2026
-       Filename: /home/ndigennaro/ipa/probe-ipa/sections/journal/__latexindent_temp_tag1.tex
+       Fri Dec  4 17:29:42 2026
+       Filename: /home/ndigennaro/ipa/probe-ipa/sections/journal/__latexindent_temp_tag3.tex
 INFO:  Processing switches:
        -y|--yaml: YAML settings specified via command line
        -c|--cruft: cruft directory

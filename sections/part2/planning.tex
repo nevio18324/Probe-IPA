@@ -1,26 +1,125 @@
 \chapter{Planung}
-\section{Variantenentscheid}
+\section{Variantenentscheid zur Weiterleitungslogik}
+Um sicherzustellen das der Administrator nach einer Änderung wieder auf der Verlauf Ansicht der Person endet, gibt es mehrere Ansätze.
+Ich werde mich im folgenden Kapitel für einen entscheiden.
+\subsection{Variante: Expliziter query paramater im Request}
+Beim aufrufen eines Link innerhalb der Verlauf Ansicht.
+Wird ein \texttt{query\_param} übergeben. Im Controller wird dann auf den Wert dieses Parameters weitergeleitet.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{resources/img/variante_1.png}
+    \caption{Variante: Expliziter query paramater im Request }
+\end{figure}
+
+\subsection{Variante: Auswertung des HTTP-Referer-Headers}
+Der Controller überprüft nach einer Aktion, ob der Benutzer von der Verlaufs-Url kommt falls ja, leitet er auf diese zurück.
+\begin{figure}[H]
+    \centering
+    \includegraphics[width=1\textwidth]{resources/img/variante_2.png}
+    \caption{Variante: Auswertung des HTTP-Referer-Headers}
+\end{figure}
+\subsection{Kriterien}
 \begin{table}[H]
-  \begin{tabularx}{1\textwidth}{|Z|Z|Z|Z}
+    \begin{tabularx}{1\textwidth}{|Z|Z|Z|Z|}
         \hline
-        \rowcolor{puzzleblue}\color{white}Kriterium & \color{white}Beschreibung & \color{white}0 Punkte & \color{white}5 Punkte \\
+        \rowcolor{puzzleblue}\color{white}Kriterium & \color{white}Beschreibung                        & \color{white}0 Punkte                                             & \color{white}5 Punkte                                           \\
+        \hline
+        Wiederverwendbarkeit                        & Wäre diese Variante wiederverwendbar?            & Diese Variante kann nur in diesem Anwendungsfall verwendet werden & Diese Variante könnte für verschiedenes wiederverwendet werden. \\
+        \hline
+        Komplexität                                 & Ist diese Variante einfach zu implementieren?    & Diese Variante ist sehr komplex zu implementieren.                & Diese Variante kann mit wenig Aufwand implementiert werden.     \\
+        \hline
+        Anforderungen                               & Erfüllt diese Variante alle Anforderungen        & Diese Variante kann mehrere Anforderung nicht erfüllen            & Diese Variante kann alle Anforderungen erfüllen                 \\
+        \hline
+        Sicherheit                                  & Gibt es Sicherheits bedenken bei dieser Variante & Diese Variante besitzt mehrere Sicherheitsbedenken                & Diese Variante besitzt keine Sicherheitsbedenken                \\
         \hline
     \end{tabularx}
     \caption{Variantenentscheid Kriterien}
 \end{table}
+\subsubsection{Gewichtungen}
+Ich habe alle Kriterien noch einzel gewichtet, da sie Unterschiedlichen Wert haben im Kontext meiner IPA.
+\begin{table}[H]
+    \begin{tabularx}{1\textwidth}{|Z|Z|Z|}
+        \hline
+        \rowcolor{puzzleblue}\color{white}Kriterium & \color{white}Gewichtung & \color{white}Begründung                                                                                                \\
+        \hline
+        Wiederverwendbarkeit                        & 20\%                    & Die Wiederverwendbarkeit ist praktisch, jedoch kein Muss und kann nach der IPA noch verbessert werden.                 \\
+        \hline
+        Komplexität                                 & 40\%                    & Die Komplexität steht für mich eindeutig an erster Stelle, da ich die Umsetzung fristgerecht abschliessen möchte.      \\
+        \hline
+        Anforderungen                               & 30\%                    & Die Anforderungen sollten vollständig erfüllt werden.                                                                  \\
+        \hline
+        Sicherheit                                  & 10\%                    & Im Rahmen meiner IPA hat die Sicherheit keinen grossen Stellenwert und kann problemlos nach der IPA nachgeholt werden. \\
+        \hline
+    \end{tabularx}
+    \caption{Variantenentscheid Gewichtung Kriterien}
+\end{table}
 
 \begin{table}[H]
-  \begin{tabularx}{1\textwidth}{|Z|Z|Z|Z|Z|Z|Z|Z|}
+    \begin{tabularx}{1\textwidth}{|Z|Z|Z|Z|Z|Z|Z|Z|}
         \hline
-        \rowcolor{puzzleblue} \multicolumn{2}{|l|}{} & \multicolumn{2}{|l|}{\color{white} Variante 1} & \multicolumn{2}{|l|}{\color{white} Variante 2} \\ [10pt]
+        \rowcolor{puzzleblue} \multicolumn{2}{|l|}{} & \multicolumn{2}{|l|}{\color{white} Query Param } & \multicolumn{2}{|l|}{\color{white} HTTP-Referer-Headers}                                       \\ [10pt]
         \hline
-        Kriterium & Gewichtung & Ungewichtet & Gewichtet & Ungewichtet & Gewichtet \\ [10pt]
+        Kriterium                                    & Gewichtung                                       & Ungewichtet                                              & Gewichtet & Ungewichtet & Gewichtet \\ [10pt]
         \hline
-        Total & 100\% & & & & \\ [10pt]
+        Wiederverwendbarkeit                         & 20\%                                             & 5                                                        & 1         & 0           & 0         \\ [10pt]
+        \hline
+        Komplexität                                  & 40\%                                             & 5                                                        & 2         & 5           & 2         \\ [10pt]
+        \hline
+        Anforderungen                                & 30\%                                             & 5                                                        & 2         & 5           & 2         \\ [10pt]
+        \hline
+        Anforderungen                                & 30\%                                             & 3                                                        & 1         & 3           & 1         \\ [10pt]
+        \hline
+        Total                                        & 100\%                                            & 18                                                       & 8         & 13          & 5         \\ [10pt]
         \hline
     \end{tabularx}
     \caption{Variantenentscheid}
 \end{table}
+Hier noch die Gedanken zu den einzelnen Bewertungen bei Variante 1:
+\begin{itemize}
+    \item Wiederverwendbarkeit:
+          \begin{itemize}
+              \item Da es sich um ein Query Param handelt welches jeder Request an den Controller hinzufügen kann, kann diese Logik einfach wiederverwendet werden.
+          \end{itemize}
+    \item Komplexität:
+          \begin{itemize}
+              \item Ein Optional Query Param zu einer bestehender Schnittstelle hinzuzufügen habe ich schon mehrmals erfahrung damit gemacht.
+              \item Da das Query Param optional ist bleibt es auch Kompatible an allen stellen wo die Schnittstelle bereits verwendet wird
+          \end{itemize}
+    \item Anforderungen:
+          \begin{itemize}
+              \item Mit dieser Implementierung kann man alle Anforderungen decken
+          \end{itemize}
+
+    \item Sicherheit:
+          \begin{itemize}
+              \item Der Query Param könnte missbraucht werden, um den Benutzer an jegliche andere Stellen weiterzuleiten.
+              \item Dies ist jedoch kein riesiges Problem da wir mit Relativen Pfäden arbeiten können und somit nur innerhalb der selben Webseite bleiben können.
+          \end{itemize}
+\end{itemize}
+\newpage
+Hier noch die Gedanken zu den einzelnen Bewertungen bei Variante 2:
+\begin{itemize}
+    \item Wiederverwendbarkeit:
+          \begin{itemize}
+              \item Da wir nun in der Schnittstelle nur Überprüfen würden ob der Benutzer von dem Verlauf kommt, wäre diese Logik kaum weiterverwendbar und es müsste die Schnittstelle angepasst werden.
+          \end{itemize}
+    \item Komplexität:
+          \begin{itemize}
+              \item Die Komplexität wäre nicht riesig, da das interagieren mit Headers in rails meistens sehr einfach ist.
+          \end{itemize}
+    \item Anforderungen:
+          \begin{itemize}
+              \item Mit dieser Implementierung kann man alle Anforderungen decken
+          \end{itemize}
+
+    \item Sicherheit:
+          \begin{itemize}
+              \item Ich habe im Internet ziemlich schnell Sicherheitsbedenken gefunden welche man bedenken sollte bei einer Implementation. \cite{Mozilla-Referer-Header-Privacy-And-Security-Concerns}
+              \item Dort wird auch beschrieben wie man gegen diese Bedenken vorgehen könnte. \cite{Mozilla-Referer-Header-Privacy-And-Security-Concerns}
+          \end{itemize}
+\end{itemize}
+Durch diese Gedanken und das Endresultat der Bewertung habe ich mich für Variante 1(Query Param) entschieden.
 
 
 \section{Machbarkeitsstudie}
+TODO!

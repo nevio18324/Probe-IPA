@@ -1,1 +1,6 @@
 \section{Testumgebung}\label{chapter:testing:env}
+Das Docker-Setup erstellt einen eigenen Container für die Testausführung, auf den sich mit dem Befehl \texttt{bin/hit test bash}
+zugreifen lässt. Anschliessend kann die gewünschte Testumgebung ausgewählt werden.
+In unserem Setup entspricht dies Option 1 für \emph{Core} oder Option 2 für den \emph{Generic Wagon}.
+Dadurch öffnet sich eine Bash-Sitzung innerhalb des jeweiligen Containers,
+in der die Tests über \texttt{rspec /path/to/tests} ausgeführt werden können.

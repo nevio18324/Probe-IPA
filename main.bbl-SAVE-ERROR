@@ -47,7 +47,7 @@
       \verb{url}
       \verb https://docs.puzzle.ch/qm-guide/latest/source-code-management/index.html#_konvention_commit_message
       \endverb
-      \warn{\item online entry 'Konvention-Commit-Message' (quellen.bib): Invalid format '2026-9-21' of date field 'urldate' - ignoring}
+      \warn{\item online entry 'Konvention-Commit-Message' (quellen.bib): Invalid format '2026-11-31' of date field 'urldate' - ignoring}
     \endentry
     \entry{Definition-of-Done-Hitobito}{online}{}{}
       \name{author}{1}{}{%
@@ -77,7 +77,35 @@
       \verb{url}
       \verb https://github.com/hitobito/hitobito/blob/master/doc/developer/process/definition_of_done.md
       \endverb
-      \warn{\item online entry 'Definition-of-Done-Hitobito' (quellen.bib): Invalid format '2026-10-6' of date field 'urldate' - ignoring}
+      \warn{\item online entry 'Definition-of-Done-Hitobito' (quellen.bib): Invalid format '2026-11-31' of date field 'urldate' - ignoring}
+    \endentry
+    \entry{Mozilla-Referer-Header-Privacy-And-Security-Concerns}{online}{}{}
+      \name{author}{1}{}{%
+        {{hash=0536dfa83384c5ba3805472619b3a594}{%
+           family={MDN},
+           familyi={M\bibinitperiod}}}%
+      }
+      \strng{namehash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{fullhash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{fullhashraw}{0536dfa83384c5ba3805472619b3a594}
+      \strng{bibnamehash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{authorbibnamehash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{authornamehash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{authorfullhash}{0536dfa83384c5ba3805472619b3a594}
+      \strng{authorfullhashraw}{0536dfa83384c5ba3805472619b3a594}
+      \field{sortinit}{3}
+      \field{sortinithash}{ad6fe7482ffbd7b9f99c9e8b5dccd3d7}
+      \field{labelnamesource}{author}
+      \field{labeltitlesource}{title}
+      \field{title}{Referer header: Privacy and security concerns}
+      \field{year}{2026}
+      \verb{urlraw}
+      \verb https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Referer_header:_privacy_and_security_concerns
+      \endverb
+      \verb{url}
+      \verb https://developer.mozilla.org/en-US/docs/Web/Privacy/Guides/Referer_header:_privacy_and_security_concerns
+      \endverb
+      \warn{\item online entry 'Mozilla-Referer-Header-Privacy-And-Security-Concerns' (quellen.bib): Invalid format '2026-12-4' of date field 'urldate' - ignoring}
     \endentry
   \enddatalist
 \endrefsection
